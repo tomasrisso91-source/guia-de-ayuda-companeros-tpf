@@ -7,7 +7,7 @@ Los ejemplos son del clon de WhatsApp. Si tu tema es otro, cambiá "contacto" y 
 **Tres reglas**
 1. No pases de etapa si la anterior no funciona.
 2. Al cerrar cada etapa, hacé un commit, subilo y mirá la página publicada, no solo la de tu compu.
-3. Si usás IA, pedile una etapa por vez y que te explique lo que hizo.
+3. Si usás IA, pedile una etapa por vez y que te explique lo que hizo. Con Claude Code, podés usar el agente `analista` al empezar cada etapa y el `revisor` al cerrarla.
 
 ## Calendario sugerido
 
@@ -64,20 +64,23 @@ Tener la guía en la carpeta raíz sirve para consultarla y para que la IA pueda
 ```gitignore
 # Guía y archivos de ayuda: no son parte del trabajo
 guia-de-ayuda-companeros-tpf*/
+.claude/
 CLAUDE.md
 AGENTS.md
 ```
 
 - [ ] **Después, la guía.** Descargala desde GitHub con **Code > Download ZIP** y descomprimila en la raíz de tu proyecto. También podés clonarla ahí con `git clone https://github.com/tomasrisso91-source/guia-de-ayuda-companeros-tpf.git`. El `*` hace que funcione aunque la carpeta termine en `-main`, como en el ZIP.
 - [ ] Si tu IA trabaja dentro de la carpeta, copiá `INSTRUCCIONES_PARA_IA.md` a la raíz con el nombre `CLAUDE.md` o `AGENTS.md`, y completá tus datos ahí.
+- [ ] Si uso Claude Code, copié también la carpeta `.claude` a la raíz ([para qué sirve](README.md#10-skills-y-agentes-para-claude-code)).
 
 Tiene que quedar así:
 
 ```text
 mi-tp-final/
 ├── guia-de-ayuda-companeros-tpf/   ← no se sube
-├── CLAUDE.md o AGENTS.md     ← no se sube
-├── node_modules/             ← no se sube
+├── .claude/                        ← no se sube (solo si usás Claude Code)
+├── CLAUDE.md o AGENTS.md           ← no se sube
+├── node_modules/                   ← no se sube
 ├── .gitignore
 ├── index.html
 ├── package.json
@@ -108,7 +111,7 @@ git add .
 git status
 ```
 
-- [ ] **Control:** en la lista de `git status` **no** aparecen `guia-de-ayuda-companeros-tpf`, `CLAUDE.md`, `AGENTS.md` ni `node_modules`. Si aparece alguno, mirá [cómo sacarlo](#si-la-guía-se-coló).
+- [ ] **Control:** en la lista de `git status` **no** aparecen `guia-de-ayuda-companeros-tpf`, `.claude`, `CLAUDE.md`, `AGENTS.md` ni `node_modules`. Si aparece alguno, mirá [cómo sacarlo](#si-la-guía-se-coló).
 - [ ] Lo subí:
 
 ```bash
@@ -138,6 +141,7 @@ git status
 ```
 
 - Si la carpeta termina en `-main`, escribí ese nombre.
+- Para la carpeta de Claude: `git rm -r -f --cached .claude`.
 - Para los archivos sueltos es igual: `git rm -f --cached CLAUDE.md`.
 - Si ya la habías subido, hacé después `git commit -m "Sacar la guía del repositorio"` y `git push`. Deja de verse en el proyecto, aunque queda en el historial de commits.
 
@@ -262,7 +266,7 @@ Después:
 - [ ] Borré los `console.log` y el código que no se usa.
 - [ ] Hice el último commit y push, y Vercel terminó de publicar.
 - [ ] Pasé la [lista de control](README.md#9-lista-de-control-antes-de-entregar) completa **en la página publicada**.
-- [ ] En GitHub no están la guía, `CLAUDE.md`, `AGENTS.md` ni `node_modules`.
+- [ ] En GitHub no están la guía, `.claude`, `CLAUDE.md`, `AGENTS.md` ni `node_modules`.
 - [ ] Un compañero abrió los dos links desde su celular.
 - [ ] Pegué en el campus el link del repositorio y el de **Domains**.
 - [ ] Reviso el campus y el mail hasta que esté la nota, por si el profe pide un arreglo (C27 0:41:56).

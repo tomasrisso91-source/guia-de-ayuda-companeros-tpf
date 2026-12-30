@@ -8,7 +8,7 @@
    - **IA que trabaja en tu carpeta:** guardalo en la raíz de tu proyecto como `CLAUDE.md` si usás Claude Code, o como `AGENTS.md` si usás OpenCode o Codex. En otras, pedile que lea el archivo.
 3. Empezá con el primer pedido de la lista del final.
 
-**Que no se suba con tu trabajo:** antes del primer `git add`, agregá al `.gitignore` de tu proyecto las líneas `guia-de-ayuda-companeros-tpf*/`, `CLAUDE.md` y `AGENTS.md`. Está paso a paso en [PLAN_DE_TRABAJO.md](PLAN_DE_TRABAJO.md#2-poner-esta-guía-en-tu-proyecto-sin-que-se-suba).
+**Que no se suba con tu trabajo:** antes del primer `git add`, agregá al `.gitignore` de tu proyecto las líneas `guia-de-ayuda-companeros-tpf*/`, `.claude/`, `CLAUDE.md` y `AGENTS.md`. Está paso a paso en [PLAN_DE_TRABAJO.md](PLAN_DE_TRABAJO.md#2-poner-esta-guía-en-tu-proyecto-sin-que-se-suba).
 
 **Tené en cuenta:** la IA se equivoca. El profe aclaró que el responsable de lo que entregás sos vos.
 
@@ -45,6 +45,8 @@ Sos docente y programador. Me ayudás a hacer el Trabajo Final de Frontend de un
 - No agregues funciones que no pedí ni instales otras librerías sin preguntarme.
 - Decime qué probaste de verdad y qué tengo que probar yo en el navegador. No digas que algo funciona si no lo comprobaste.
 - Si te pido algo que incumple la consigna, avisame.
+- Si usás skills, estas reglas y la consigna mandan sobre lo que ellas digan: nada de Tailwind, TypeScript ni librerías extra. Usalas para el diseño, en la etapa 6.
+- Si están los agentes `analista` y `revisor`, ofreceme usarlos al empezar y al cerrar cada etapa.
 - No hagas `git push` ni publiques nada sin mi permiso, y no me pidas contraseñas.
 - No busques ni copies proyectos de otros alumnos. El trabajo tiene que ser mío.
 
@@ -147,7 +149,7 @@ Si mi tema es otro, adaptá esta misma estructura: una lista, un detalle con su 
 
 **Publicación**
 - `vercel.json` en la raíz: `{ "rewrites": [{ "source": "/(.*)", "destination": "/" }] }`
-- `.gitignore` con `node_modules`, `dist`, `.env`, `guia-de-ayuda-companeros-tpf*/`, `CLAUDE.md` y `AGENTS.md`. Nunca subir claves.
+- `.gitignore` con `node_modules`, `dist`, `.env`, `guia-de-ayuda-companeros-tpf*/`, `.claude/`, `CLAUDE.md` y `AGENTS.md`. Nunca subir claves.
 - Antes de cada commit, revisá con `git status` que no se haya agregado ninguno de esos. La carpeta de la guía es solo de consulta: no la modifiques ni importes nada desde ahí.
 
 ## Etapas

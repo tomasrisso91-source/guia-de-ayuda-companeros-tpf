@@ -18,11 +18,12 @@ Las referencias como (C27 0:10:51) indican la clase y el momento del video. Pued
 2. Elegí el tema. Si dudás, hacé el [clon de WhatsApp](#4-el-proyecto-que-recomienda-el-profe-clon-de-whatsapp-web) que recomienda el profe.
 3. Seguí el [PLAN_DE_TRABAJO.md](PLAN_DE_TRABAJO.md), que te lleva paso a paso de cero a la entrega.
 4. Si usás IA, pegale primero [INSTRUCCIONES_PARA_IA.md](INSTRUCCIONES_PARA_IA.md), con tus datos completados.
-5. Antes de entregar, pasá la [lista de control](#9-lista-de-control-antes-de-entregar).
+5. Si usás Claude Code, copiá también las [skills y los agentes](#10-skills-y-agentes-para-claude-code).
+6. Antes de entregar, pasá la [lista de control](#9-lista-de-control-antes-de-entregar).
 
 > **Si ponés esta guía dentro de tu proyecto, agregala antes al `.gitignore`**, para no subirla con tu trabajo. Está explicado en la [etapa 0 del plan](PLAN_DE_TRABAJO.md#2-poner-esta-guía-en-tu-proyecto-sin-que-se-suba).
 
-**Contenido:** [1. Consigna](#1-qué-pide-la-consigna) · [2. Qué baja la nota](#2-qué-baja-la-nota-o-desaprueba) · [3. Elegir el tema](#3-elegir-el-tema) · [4. Clon de WhatsApp](#4-el-proyecto-que-recomienda-el-profe-clon-de-whatsapp-web) · [5. Ejemplo de código](#5-las-piezas-de-react-con-un-ejemplo-completo) · [6. Mapa de clases](#6-en-qué-clase-está-cada-tema) · [7. Etapas](#7-plan-de-trabajo-por-etapas) · [8. Errores frecuentes](#8-errores-frecuentes-y-cómo-resolverlos) · [9. Lista de control](#9-lista-de-control-antes-de-entregar)
+**Contenido:** [1. Consigna](#1-qué-pide-la-consigna) · [2. Qué baja la nota](#2-qué-baja-la-nota-o-desaprueba) · [3. Elegir el tema](#3-elegir-el-tema) · [4. Clon de WhatsApp](#4-el-proyecto-que-recomienda-el-profe-clon-de-whatsapp-web) · [5. Ejemplo de código](#5-las-piezas-de-react-con-un-ejemplo-completo) · [6. Mapa de clases](#6-en-qué-clase-está-cada-tema) · [7. Etapas](#7-plan-de-trabajo-por-etapas) · [8. Errores frecuentes](#8-errores-frecuentes-y-cómo-resolverlos) · [9. Lista de control](#9-lista-de-control-antes-de-entregar) · [10. Skills y agentes](#10-skills-y-agentes-para-claude-code)
 
 ---
 
@@ -756,7 +757,7 @@ El ejemplo sirve para aprender, pero no lo copies tal cual:
 
 **Entrega**
 - [ ] El repositorio es público y abre en incógnito
-- [ ] En GitHub no están `node_modules`, esta guía ni las instrucciones para la IA
+- [ ] En GitHub no están `node_modules`, esta guía, `.claude` ni las instrucciones para la IA
 - [ ] El link de la página es el de **Domains** y abre en incógnito
 - [ ] Lo abrió otra persona desde su celular
 - [ ] Los dos links están pegados en el campus
@@ -808,6 +809,49 @@ Qué te costó y cómo lo resolviste. Contalo con tus palabras: es lo que más l
 npm install
 npm run dev
 ```
+
+---
+
+## 10. Skills y agentes para Claude Code
+
+**Es opcional:** el TP se puede hacer entero sin esto. La carpeta `.claude` de este repositorio tiene dos tipos de ayuda para Claude Code, la IA de Anthropic que trabaja dentro de tu proyecto.
+
+- **Agente:** un ayudante con una sola tarea, que trabaja aparte y te devuelve un informe.
+- **Skill:** instrucciones que la IA lee cuando el pedido coincide con ese tema.
+
+### Cómo instalarlos
+1. Agregá `.claude/` al `.gitignore` de tu proyecto. Ya está incluido en la [etapa 0 del plan](PLAN_DE_TRABAJO.md#2-poner-esta-guía-en-tu-proyecto-sin-que-se-suba).
+2. Copiá la carpeta `.claude` de esta guía a la **raíz de tu proyecto**. Adentro de la guía no funciona. En Mac está oculta: se muestra con Cmd + Shift + punto.
+3. Copiá `INSTRUCCIONES_PARA_IA.md` a la raíz como `CLAUDE.md`, con tus datos. Los agentes lo leen.
+4. Cerrá y volvé a abrir Claude Code.
+
+Si ya tenías una carpeta `.claude`, no la reemplaces: copiá adentro lo que te falte.
+
+### Los agentes
+Son propios de esta guía. Ninguno modifica tu código.
+
+| Agente | Cuándo usarlo | Cómo pedirlo |
+|---|---|---|
+| `analista` | Antes de cada etapa: dice qué archivos hacen falta y qué repasar | "Usá el agente analista para la etapa 2" |
+| `revisor` | Al cerrar cada etapa: busca errores y pasa la lista de control | "Usá el agente revisor para cerrar la etapa 2" |
+
+Cada uno consume de tu plan de Claude: usalos una vez por etapa, no en cada cambio.
+
+### Las skills
+**No son mías:** las hicieron otros autores y se comparten con su licencia, que está en la carpeta de cada una. Están en inglés, pero podés pedirle todo en español.
+
+| Skill | Para qué sirve | Autor y licencia |
+|---|---|---|
+| `frontend-design` | Que el diseño no parezca una plantilla | [Anthropic](https://github.com/anthropics/skills), Apache 2.0 |
+| `ui-ux-pro-max` | Colores, contraste, letras, formularios y responsive. Necesita Python instalado | [Next Level Builder](https://github.com/nextlevelbuilder/ui-ux-pro-max-skill), MIT |
+| `emil-design-eng` | Detalles de botones, ventanas y transiciones | [Emil Kowalski](https://github.com/emilkowalski/skills), MIT |
+| `find-animation-opportunities` | Dónde conviene una animación y dónde no | Emil Kowalski, MIT |
+| `review-animations` | Revisar animaciones ya hechas. Se pide escribiendo `/review-animations` | Emil Kowalski, MIT |
+| `find-skills` | Buscar otras skills | [Vercel](https://github.com/vercel-labs/skills), MIT |
+
+Son copias del momento en que armé la guía: los autores pueden tener versiones más nuevas.
+
+**Usalas recién en la etapa 6**, cuando todo funciona. Y ojo: a veces proponen Tailwind, otras librerías o animaciones que la consigna no pide. **Manda la consigna**, y un diseño muy llamativo no compensa un contexto que falta.
 
 ---
 
